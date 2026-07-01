@@ -34,6 +34,23 @@ export interface Product {
   inStock?: boolean;
 }
 
+export interface Course {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  /** @nullable */
+  longDescription?: string | null;
+  ageGroup: string;
+  format: string;
+  levels: string;
+  duration: string;
+  isActive: boolean;
+  isFull: boolean;
+  /** @nullable */
+  imageGlyph?: string | null;
+}
+
 export type RegistrationInputCourse = typeof RegistrationInputCourse[keyof typeof RegistrationInputCourse];
 
 
@@ -83,6 +100,20 @@ export interface ContactInput {
   message: string;
 }
 
+export type OrderInputItemsItem = {
+  productId: number;
+  name: string;
+  price: number;
+  quantity: number;
+};
+
+export interface OrderInput {
+  customerName: string;
+  customerEmail: string;
+  items: OrderInputItemsItem[];
+  total: number;
+}
+
 export interface SubmitResult {
   success: boolean;
   message: string;
@@ -95,11 +126,182 @@ export interface SiteSummary {
   featuredCategories: string[];
 }
 
+export interface AdminLoginInput {
+  email: string;
+  password: string;
+}
+
+export interface AdminMe {
+  id: number;
+  email: string;
+}
+
+export interface ActivityItem {
+  type: string;
+  description: string;
+  createdAt: string;
+}
+
+export interface DashboardStats {
+  unreadMessages: number;
+  pendingRegistrations: number;
+  totalOrders: number;
+  publishedPosts: number;
+  recentActivity: ActivityItem[];
+}
+
+export interface AdminRegistration {
+  id: number;
+  fullName: string;
+  /** @nullable */
+  age?: string | null;
+  email: string;
+  phone: string;
+  course: string;
+  format: string;
+  level: string;
+  /** @nullable */
+  availability?: string | null;
+  /** @nullable */
+  message?: string | null;
+  status: string;
+  createdAt: string;
+}
+
+export interface AdminContact {
+  id: number;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: string;
+  createdAt: string;
+}
+
+export interface AdminPost {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  publishedAt: string;
+  /** @nullable */
+  imageGlyph?: string | null;
+  status: string;
+}
+
+export interface AdminPostInput {
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  publishedAt: string;
+  /** @nullable */
+  imageGlyph?: string | null;
+  status: string;
+}
+
+export interface AdminProduct {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  description: string;
+  /** @nullable */
+  longDescription?: string | null;
+  /** @nullable */
+  imageGlyph?: string | null;
+  inStock: boolean;
+  stockQuantity: number;
+  status: string;
+}
+
+export interface AdminProductInput {
+  name: string;
+  price: number;
+  category: string;
+  description: string;
+  /** @nullable */
+  longDescription?: string | null;
+  /** @nullable */
+  imageGlyph?: string | null;
+  stockQuantity?: number;
+  status: string;
+}
+
+export interface AdminCourse {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  /** @nullable */
+  longDescription?: string | null;
+  ageGroup: string;
+  format: string;
+  levels: string;
+  duration: string;
+  isActive: boolean;
+  isFull: boolean;
+  /** @nullable */
+  imageGlyph?: string | null;
+}
+
+export interface AdminCourseInput {
+  title: string;
+  description: string;
+  /** @nullable */
+  longDescription?: string | null;
+  ageGroup: string;
+  format: string;
+  levels: string;
+  duration: string;
+  isActive: boolean;
+  isFull: boolean;
+  /** @nullable */
+  imageGlyph?: string | null;
+}
+
+export type AdminOrderItemsItem = { [key: string]: unknown };
+
+export interface AdminOrder {
+  id: number;
+  customerName: string;
+  customerEmail: string;
+  items: AdminOrderItemsItem[];
+  total: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface AdminSettings {
+  contactEmail: string;
+  registrationEnabled: boolean;
+}
+
+export interface StatusUpdate {
+  status: string;
+}
+
+export interface ChangePasswordInput {
+  currentPassword: string;
+  newPassword: string;
+}
+
 export type ListPostsParams = {
 category?: string;
 };
 
 export type ListProductsParams = {
 category?: string;
+};
+
+export type AdminListRegistrationsParams = {
+course?: string;
+status?: string;
+};
+
+export type AdminListContactsParams = {
+status?: string;
 };
 

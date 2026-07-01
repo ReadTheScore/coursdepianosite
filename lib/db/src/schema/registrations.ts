@@ -13,9 +13,10 @@ export const registrationsTable = pgTable("registrations", {
   level: text("level").notNull(),
   availability: text("availability"),
   message: text("message"),
+  status: text("status").notNull().default("nouveau"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const insertRegistrationSchema = createInsertSchema(registrationsTable).omit({ id: true, createdAt: true });
+export const insertRegistrationSchema = createInsertSchema(registrationsTable).omit({ id: true, createdAt: true, status: true });
 export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;
 export type Registration = typeof registrationsTable.$inferSelect;

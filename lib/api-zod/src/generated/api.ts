@@ -9,7 +9,6 @@ import * as zod from 'zod';
 
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -18,7 +17,7 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
- * @summary List all blog posts
+ * @summary List published blog posts
  */
 export const ListPostsQueryParams = zod.object({
   "category": zod.coerce.string().optional()
@@ -57,7 +56,7 @@ export const GetPostResponse = zod.object({
 
 
 /**
- * @summary List all products
+ * @summary List published products
  */
 export const ListProductsQueryParams = zod.object({
   "category": zod.coerce.string().optional()
@@ -93,6 +92,26 @@ export const GetProductResponse = zod.object({
   "imageGlyph": zod.string().nullish(),
   "inStock": zod.boolean().optional()
 })
+
+
+/**
+ * @summary List active courses for the public site
+ */
+export const ListCoursesResponseItem = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "ageGroup": zod.string(),
+  "format": zod.string(),
+  "levels": zod.string(),
+  "duration": zod.string(),
+  "isActive": zod.boolean(),
+  "isFull": zod.boolean(),
+  "imageGlyph": zod.string().nullish()
+})
+export const ListCoursesResponse = zod.array(ListCoursesResponseItem)
 
 
 /**
@@ -133,6 +152,27 @@ export const SubmitContactResponse = zod.object({
 
 
 /**
+ * @summary Submit a shop order
+ */
+export const SubmitOrderBody = zod.object({
+  "customerName": zod.string(),
+  "customerEmail": zod.string().email(),
+  "items": zod.array(zod.object({
+  "productId": zod.number(),
+  "name": zod.string(),
+  "price": zod.number(),
+  "quantity": zod.number()
+})),
+  "total": zod.number()
+})
+
+export const SubmitOrderResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string()
+})
+
+
+/**
  * @summary Site summary stats
  */
 export const GetSummaryResponse = zod.object({
@@ -149,6 +189,459 @@ export const GetSummaryResponse = zod.object({
   "imageGlyph": zod.string().nullish()
 })),
   "featuredCategories": zod.array(zod.string())
+})
+
+
+/**
+ * @summary Admin login
+ */
+export const AdminLoginBody = zod.object({
+  "email": zod.string(),
+  "password": zod.string()
+})
+
+export const AdminLoginResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string()
+})
+
+
+/**
+ * @summary Admin logout
+ */
+export const AdminLogoutResponse = zod.unknown()
+
+
+/**
+ * @summary Get current admin session
+ */
+export const AdminMeResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string()
+})
+
+
+/**
+ * @summary Dashboard summary stats
+ */
+export const AdminDashboardResponse = zod.object({
+  "unreadMessages": zod.number(),
+  "pendingRegistrations": zod.number(),
+  "totalOrders": zod.number(),
+  "publishedPosts": zod.number(),
+  "recentActivity": zod.array(zod.object({
+  "type": zod.string(),
+  "description": zod.string(),
+  "createdAt": zod.string()
+}))
+})
+
+
+/**
+ * @summary List all registrations
+ */
+export const AdminListRegistrationsQueryParams = zod.object({
+  "course": zod.coerce.string().optional(),
+  "status": zod.coerce.string().optional()
+})
+
+export const AdminListRegistrationsResponseItem = zod.object({
+  "id": zod.number(),
+  "fullName": zod.string(),
+  "age": zod.string().nullish(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "course": zod.string(),
+  "format": zod.string(),
+  "level": zod.string(),
+  "availability": zod.string().nullish(),
+  "message": zod.string().nullish(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+export const AdminListRegistrationsResponse = zod.array(AdminListRegistrationsResponseItem)
+
+
+/**
+ * @summary Update registration status
+ */
+export const AdminUpdateRegistrationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdateRegistrationBody = zod.object({
+  "status": zod.string()
+})
+
+export const AdminUpdateRegistrationResponse = zod.object({
+  "id": zod.number(),
+  "fullName": zod.string(),
+  "age": zod.string().nullish(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "course": zod.string(),
+  "format": zod.string(),
+  "level": zod.string(),
+  "availability": zod.string().nullish(),
+  "message": zod.string().nullish(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a registration
+ */
+export const AdminDeleteRegistrationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminDeleteRegistrationResponse = zod.void()
+
+
+/**
+ * @summary List all contact messages
+ */
+export const AdminListContactsQueryParams = zod.object({
+  "status": zod.coerce.string().optional()
+})
+
+export const AdminListContactsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "email": zod.string(),
+  "subject": zod.string(),
+  "message": zod.string(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+export const AdminListContactsResponse = zod.array(AdminListContactsResponseItem)
+
+
+/**
+ * @summary Update contact status
+ */
+export const AdminUpdateContactParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdateContactBody = zod.object({
+  "status": zod.string()
+})
+
+export const AdminUpdateContactResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "email": zod.string(),
+  "subject": zod.string(),
+  "message": zod.string(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary List all posts (drafts + published)
+ */
+export const AdminListPostsResponseItem = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "excerpt": zod.string(),
+  "content": zod.string(),
+  "category": zod.string(),
+  "publishedAt": zod.string(),
+  "imageGlyph": zod.string().nullish(),
+  "status": zod.string()
+})
+export const AdminListPostsResponse = zod.array(AdminListPostsResponseItem)
+
+
+/**
+ * @summary Create a new post
+ */
+export const AdminCreatePostBody = zod.object({
+  "title": zod.string(),
+  "excerpt": zod.string(),
+  "content": zod.string(),
+  "category": zod.string(),
+  "publishedAt": zod.string(),
+  "imageGlyph": zod.string().nullish(),
+  "status": zod.string()
+})
+
+export const AdminCreatePostResponse = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "excerpt": zod.string(),
+  "content": zod.string(),
+  "category": zod.string(),
+  "publishedAt": zod.string(),
+  "imageGlyph": zod.string().nullish(),
+  "status": zod.string()
+})
+
+
+/**
+ * @summary Update a post
+ */
+export const AdminUpdatePostParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdatePostBody = zod.object({
+  "title": zod.string(),
+  "excerpt": zod.string(),
+  "content": zod.string(),
+  "category": zod.string(),
+  "publishedAt": zod.string(),
+  "imageGlyph": zod.string().nullish(),
+  "status": zod.string()
+})
+
+export const AdminUpdatePostResponse = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "excerpt": zod.string(),
+  "content": zod.string(),
+  "category": zod.string(),
+  "publishedAt": zod.string(),
+  "imageGlyph": zod.string().nullish(),
+  "status": zod.string()
+})
+
+
+/**
+ * @summary Delete a post
+ */
+export const AdminDeletePostParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminDeletePostResponse = zod.void()
+
+
+/**
+ * @summary List all products
+ */
+export const AdminListProductsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "imageGlyph": zod.string().nullish(),
+  "inStock": zod.boolean(),
+  "stockQuantity": zod.number(),
+  "status": zod.string()
+})
+export const AdminListProductsResponse = zod.array(AdminListProductsResponseItem)
+
+
+/**
+ * @summary Create a product
+ */
+export const AdminCreateProductBody = zod.object({
+  "name": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "imageGlyph": zod.string().nullish(),
+  "stockQuantity": zod.number().optional(),
+  "status": zod.string()
+})
+
+export const AdminCreateProductResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "imageGlyph": zod.string().nullish(),
+  "inStock": zod.boolean(),
+  "stockQuantity": zod.number(),
+  "status": zod.string()
+})
+
+
+/**
+ * @summary Update a product
+ */
+export const AdminUpdateProductParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdateProductBody = zod.object({
+  "name": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "imageGlyph": zod.string().nullish(),
+  "stockQuantity": zod.number().optional(),
+  "status": zod.string()
+})
+
+export const AdminUpdateProductResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "price": zod.number(),
+  "category": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "imageGlyph": zod.string().nullish(),
+  "inStock": zod.boolean(),
+  "stockQuantity": zod.number(),
+  "status": zod.string()
+})
+
+
+/**
+ * @summary Delete a product
+ */
+export const AdminDeleteProductParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminDeleteProductResponse = zod.void()
+
+
+/**
+ * @summary List all courses
+ */
+export const AdminListCoursesResponseItem = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "ageGroup": zod.string(),
+  "format": zod.string(),
+  "levels": zod.string(),
+  "duration": zod.string(),
+  "isActive": zod.boolean(),
+  "isFull": zod.boolean(),
+  "imageGlyph": zod.string().nullish()
+})
+export const AdminListCoursesResponse = zod.array(AdminListCoursesResponseItem)
+
+
+/**
+ * @summary Update a course
+ */
+export const AdminUpdateCourseParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdateCourseBody = zod.object({
+  "title": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "ageGroup": zod.string(),
+  "format": zod.string(),
+  "levels": zod.string(),
+  "duration": zod.string(),
+  "isActive": zod.boolean(),
+  "isFull": zod.boolean(),
+  "imageGlyph": zod.string().nullish()
+})
+
+export const AdminUpdateCourseResponse = zod.object({
+  "id": zod.number(),
+  "slug": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "longDescription": zod.string().nullish(),
+  "ageGroup": zod.string(),
+  "format": zod.string(),
+  "levels": zod.string(),
+  "duration": zod.string(),
+  "isActive": zod.boolean(),
+  "isFull": zod.boolean(),
+  "imageGlyph": zod.string().nullish()
+})
+
+
+/**
+ * @summary List all orders
+ */
+export const AdminListOrdersResponseItem = zod.object({
+  "id": zod.number(),
+  "customerName": zod.string(),
+  "customerEmail": zod.string(),
+  "items": zod.array(zod.object({
+
+}).passthrough()),
+  "total": zod.number(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+export const AdminListOrdersResponse = zod.array(AdminListOrdersResponseItem)
+
+
+/**
+ * @summary Update order status
+ */
+export const AdminUpdateOrderParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminUpdateOrderBody = zod.object({
+  "status": zod.string()
+})
+
+export const AdminUpdateOrderResponse = zod.object({
+  "id": zod.number(),
+  "customerName": zod.string(),
+  "customerEmail": zod.string(),
+  "items": zod.array(zod.object({
+
+}).passthrough()),
+  "total": zod.number(),
+  "status": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get all settings
+ */
+export const AdminGetSettingsResponse = zod.object({
+  "contactEmail": zod.string(),
+  "registrationEnabled": zod.boolean()
+})
+
+
+/**
+ * @summary Update settings
+ */
+export const AdminUpdateSettingsBody = zod.object({
+  "contactEmail": zod.string(),
+  "registrationEnabled": zod.boolean()
+})
+
+export const AdminUpdateSettingsResponse = zod.object({
+  "contactEmail": zod.string(),
+  "registrationEnabled": zod.boolean()
+})
+
+
+/**
+ * @summary Change admin password
+ */
+export const AdminChangePasswordBody = zod.object({
+  "currentPassword": zod.string(),
+  "newPassword": zod.string()
+})
+
+export const AdminChangePasswordResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string()
 })
 
 

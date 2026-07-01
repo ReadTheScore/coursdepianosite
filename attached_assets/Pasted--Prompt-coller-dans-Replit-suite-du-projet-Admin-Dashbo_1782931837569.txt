@@ -1,0 +1,95 @@
+# Prompt à coller dans Replit (suite du projet — Admin Dashboard)
+
+Colle ce prompt à la suite dans la même conversation Replit Agent où tu as généré le site (l'agent a déjà le contexte du projet et du système de design).
+
+---
+
+## PROMPT
+
+Ajoute maintenant un **espace d'administration protégé** à ce projet, accessible via `/admin`, qui permet de gérer l'ensemble des services du site : e-commerce, messages, inscriptions et blogue (CMS). Cet espace est réservé au propriétaire de l'école — il doit être protégé par authentification.
+
+### Authentification admin
+- Page de connexion `/admin/login` (courriel + mot de passe)
+- Protéger toutes les routes `/admin/*` : redirection vers la connexion si non authentifié
+- Stocker la session de façon sécurisée (cookie de session ou JWT, selon ce que le backend permet le plus simplement sur Replit)
+- Un seul compte admin pour l'instant (créé via variable d'environnement ou script d'amorçage), pas besoin de gestion multi-rôles pour le moment
+
+### Style visuel du dashboard
+Garder la même identité (Fraunces pour les titres, Work Sans pour le texte courant, Space Mono pour les libellés/statuts/chiffres, palette `--ink / --ivory / --brass / --burgundy`), mais adapter la mise en page pour un usage fonctionnel :
+- Fond principal clair (`--ivory-2`) pour la lisibilité des tableaux de données
+- Barre latérale fixe sombre (`--ink`) avec le logo « Acton Vale · École de Piano » et la navigation du dashboard
+- Étiquettes de statut (ex. « Nouveau », « En attente », « Publié », « Payé ») en petites pastilles Space Mono colorées (brass = en attente, burgundy = urgent/annulé, vert discret à ajouter uniquement pour les statuts positifs comme « Payé »/« Publié »)
+- Boutons d'action identiques à ceux du site public (`.btn-primary` en brass, `.btn-ghost`)
+
+### Structure de navigation du dashboard (barre latérale)
+1. **Aperçu** (`/admin`) — tableau de bord résumé
+2. **Cours** (`/admin/cours`)
+3. **Inscriptions** (`/admin/inscriptions`)
+4. **Boutique** (`/admin/boutique`)
+5. **Commandes** (`/admin/commandes`)
+6. **Messages** (`/admin/messages`)
+7. **Blogue / CMS** (`/admin/blogue`)
+8. **Paramètres** (`/admin/parametres`)
+
+### 1. Aperçu (`/admin`)
+Tableau de bord avec cartes résumé (style carte sombre existant) affichant :
+- Nombre de nouveaux messages non lus
+- Nombre d'inscriptions en attente
+- Nombre de commandes récentes / chiffre d'affaires du mois (simulé si pas de vrai paiement)
+- Nombre d'articles de blogue publiés
+- Une liste des 5 activités les plus récentes tous types confondus (message reçu, inscription reçue, commande passée), avec horodatage
+
+### 2. Gestion des cours (`/admin/cours`)
+- Tableau listant les cours existants (Piano, Saxophone, Lecture de Notes Rapides, Atelier spécial)
+- Pour chaque cours : titre, description, groupe d'âge, format, niveaux, statut (Actif/Inactif), bouton Modifier
+- Formulaire d'édition permettant de changer le texte, activer/désactiver un cours du site public, marquer un atelier comme « Complet » (retire automatiquement le bouton d'inscription sur le site public ou affiche « Places épuisées »)
+
+### 3. Gestion des inscriptions (`/admin/inscriptions`)
+- Tableau de toutes les soumissions du formulaire d'inscription : nom, courriel, téléphone, cours choisi, format, niveau, disponibilités, date de soumission, statut (Nouveau / Contacté / Confirmé / Annulé)
+- Filtres par cours et par statut
+- Possibilité de changer le statut directement dans le tableau (menu déroulant inline)
+- Clic sur une ligne = vue détaillée de la soumission avec bouton « Répondre par courriel » (ouvre un `mailto:` pré-rempli)
+
+### 4. Boutique — gestion des produits (`/admin/boutique`)
+Mini e-commerce complet :
+- Tableau des produits : image/glyphe, titre, catégorie (Livres pédagogiques / Partitions piano / Partitions saxophone), prix, quantité en stock, statut (Publié/Brouillon)
+- Bouton « Ajouter un produit » → formulaire (titre, description, catégorie, prix, stock, image)
+- Modifier / supprimer un produit existant
+- Indicateur visuel simple quand le stock est bas (badge burgundy)
+
+### 5. Gestion des commandes (`/admin/commandes`)
+- Tableau des commandes passées sur la boutique : numéro de commande, client (nom/courriel), articles commandés, total, date, statut (Reçue / En traitement / Expédiée / Complétée)
+- Vue détaillée d'une commande avec la liste des articles et quantités
+- Changement de statut directement depuis le tableau
+
+### 6. Gestion des messages (`/admin/messages`)
+- Boîte de réception unifiée regroupant : soumissions du formulaire de contact ET soumissions du formulaire d'inscription (avec une étiquette indiquant la provenance)
+- Tableau : expéditeur, sujet/aperçu, date, statut (Non lu / Lu / Répondu)
+- Vue détaillée d'un message avec bouton « Marquer comme répondu » et bouton « Répondre par courriel »
+- Compteur de messages non lus visible dans la barre latérale (badge brass sur l'item « Messages »)
+
+### 7. Blogue / CMS (`/admin/blogue`)
+- Tableau des articles existants : titre, catégorie, statut (Brouillon / Publié), date de publication, bouton Modifier/Supprimer
+- Bouton « Nouvel article » → éditeur avec :
+  - Titre
+  - Catégorie (Conseils d'apprentissage / Actualités de l'école / Vie d'élève)
+  - Contenu (éditeur de texte riche simple : gras, italique, titres, listes, liens — ou éditeur Markdown avec aperçu si plus simple à implémenter)
+  - Image de couverture (optionnelle)
+  - Extrait court (affiché sur la page liste du blogue publique)
+  - Statut Brouillon/Publié
+- Les articles marqués « Publié » apparaissent automatiquement sur la page publique `/blogue`, les brouillons restent invisibles au public
+
+### 8. Paramètres (`/admin/parametres`)
+- Modifier le courriel de réception des formulaires (actuellement info@mypianopdf.com)
+- Modifier le mot de passe admin
+- Activer/désactiver temporairement le formulaire d'inscription (ex. si toutes les places sont prises)
+
+### Exigences techniques transversales
+- Toutes les données (cours, produits, commandes, messages, inscriptions, articles) doivent être stockées dans une vraie base de données (pas seulement en mémoire), pour persister entre les redémarrages — utiliser la base de données Replit disponible la plus simple à mettre en place
+- Les actions destructives (supprimer un produit, un article, une inscription) doivent demander une confirmation avant d'exécuter
+- Le dashboard doit être responsive, mais peut prioriser l'usage sur ordinateur/tablette (usage principalement desktop pour un admin)
+- Aucune donnée du dashboard admin ne doit être accessible sans authentification, y compris via appel direct à l'API backend
+
+---
+
+*Une fois ce prompt exécuté, le site public alimente automatiquement le dashboard (nouvelles inscriptions, messages et commandes y apparaissent en temps réel ou après rafraîchissement), et le dashboard alimente le site public (produits, articles de blogue, statut des cours).*

@@ -1,0 +1,3 @@
+- [Admin auth setup](admin-auth.md) — bcrypt hash must be generated via node at runtime; pre-computed hashes fail. Admin: admin@mypianopdf.com / admin123
+- [Wouter nested admin routing](wouter-admin-routing.md) — admin section uses flat route list (not nest flag) with AdminAuthProvider wrapping a Switch in App.tsx
+- [Express 5 params type](express5-params.md) — req.params.id is string | string[] in Express 5; always cast with String(req.params.id) before parseInt

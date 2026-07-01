@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -11,6 +11,7 @@ export const postsTable = pgTable("posts", {
   category: text("category").notNull(),
   publishedAt: text("published_at").notNull(),
   imageGlyph: text("image_glyph"),
+  status: text("status").notNull().default("publie"),
 });
 
 export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
