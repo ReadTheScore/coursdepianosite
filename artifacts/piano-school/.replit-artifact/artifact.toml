@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "École de Piano à Acton Vale"
+version = "1.0.0"
+id = "artifacts/piano-school"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21550
+
+[services.development]
+run = "pnpm --filter @workspace/piano-school run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/piano-school", "run", "build" ]
+publicDir = "artifacts/piano-school/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21550"
+BASE_PATH = "/"

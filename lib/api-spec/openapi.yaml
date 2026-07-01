@@ -3,13 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API for École de Piano à Acton Vale
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: posts
+    description: Blog posts
+  - name: products
+    description: Shop products
+  - name: registrations
+    description: Course registrations
+  - name: contacts
+    description: Contact messages
 paths:
   /healthz:
     get:
@@ -24,6 +32,146 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [posts]
+      summary: List all blog posts
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+
+  /posts/{slug}:
+    get:
+      operationId: getPost
+      tags: [posts]
+      summary: Get a post by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A single post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "404":
+          description: Not found
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get a product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: A single product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+
+  /registrations:
+    post:
+      operationId: submitRegistration
+      tags: [registrations]
+      summary: Submit a course registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationInput"
+      responses:
+        "201":
+          description: Registration received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitResult"
+        "400":
+          description: Validation error
+
+  /contacts:
+    post:
+      operationId: submitContact
+      tags: [contacts]
+      summary: Submit a contact message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Message received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitResult"
+        "400":
+          description: Validation error
+
+  /summary:
+    get:
+      operationId: getSummary
+      tags: [health]
+      summary: Site summary stats
+      responses:
+        "200":
+          description: Summary of content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +182,111 @@ components:
       required:
         - status
 
+    Post:
+      type: object
+      required: [id, slug, title, excerpt, content, category, publishedAt]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        excerpt:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        publishedAt:
+          type: string
+        imageGlyph:
+          type: ["string", "null"]
+
+    Product:
+      type: object
+      required: [id, name, price, category, description]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        longDescription:
+          type: ["string", "null"]
+        imageGlyph:
+          type: ["string", "null"]
+        inStock:
+          type: boolean
+
+    RegistrationInput:
+      type: object
+      required: [fullName, email, phone, course, format, level]
+      properties:
+        fullName:
+          type: string
+        age:
+          type: ["string", "null"]
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        course:
+          type: string
+          enum: [piano, saxophone, lecture-notes, atelier]
+        format:
+          type: string
+          enum: [studio, online]
+        level:
+          type: string
+          enum: [debutant, intermediaire, avance]
+        availability:
+          type: ["string", "null"]
+        message:
+          type: ["string", "null"]
+
+    ContactInput:
+      type: object
+      required: [name, email, subject, message]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        subject:
+          type: string
+        message:
+          type: string
+
+    SubmitResult:
+      type: object
+      required: [success, message]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    SiteSummary:
+      type: object
+      required: [totalPosts, totalProducts, recentPosts, featuredCategories]
+      properties:
+        totalPosts:
+          type: integer
+        totalProducts:
+          type: integer
+        recentPosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+        featuredCategories:
+          type: array
+          items:
+            type: string

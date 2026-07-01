@@ -1,0 +1,105 @@
+# Prompt à coller dans Replit (Agent IA)
+
+Copiez-collez le bloc ci-dessous tel quel dans Replit Agent pour générer le site complet.
+
+---
+
+## PROMPT
+
+Construis un site web complet et multi-pages pour **« École de Piano à Acton Vale »**, une école de musique au Québec offrant des cours de piano digital, de saxophone et de lecture de notes rapide. Le site doit être fidèle à un système de design déjà défini ci-dessous — respecte-le à la lettre sur toutes les pages, pas seulement l'accueil.
+
+### Stack technique
+- React + Vite
+- React Router pour la navigation multi-pages
+- CSS pur (pas de framework UI type Bootstrap/Material) — utilise des variables CSS globales comme dans le système de design ci-dessous
+- Un petit backend léger (Express ou Replit DB) pour : recevoir le formulaire d'inscription, le formulaire de contact, et gérer une liste simple de produits (livres et partitions) avec un panier basique
+- Emails de formulaire envoyés à **info@mypianopdf.com** (ou stockés dans une base simple si l'envoi d'email n'est pas configuré — prévoir un message de confirmation clair à l'écran dans tous les cas)
+
+### Système de design à respecter partout
+
+**Palette de couleurs (variables CSS) :**
+```css
+--ink:        #171310;   /* fond sombre principal (header, hero, cartes de cours, contact) */
+--ink-2:      #241d17;   /* fond sombre secondaire (footer, cartes clavier) */
+--ivory:      #F1E9D8;   /* texte clair sur fond sombre */
+--ivory-2:    #FBF7EE;   /* fond clair principal (sections claires) */
+--brass:      #C69A4E;   /* couleur accent principale (dorée/laiton) */
+--brass-dark: #9c7635;   /* accent secondaire, libellés */
+--burgundy:   #7A2331;   /* couleur d'accent forte (section atelier) */
+--text-dark:  #2A2420;   /* texte sur fond clair */
+--line:       rgba(241,233,216,0.14); /* bordures discrètes sur fond sombre */
+```
+
+**Typographie :**
+- Titres (h1, h2, h3) : **Fraunces** (serif avec caractère, parfois en italique pour les mots-clés en `--brass`)
+- Texte courant : **Work Sans**
+- Libellés / « eyebrows » / étiquettes / prix : **Space Mono**, majuscules, letter-spacing large, petite taille (~0.7rem), couleur `--brass-dark`
+
+**Composants réutilisables à répliquer sur toutes les pages :**
+1. **Header fixe** — fond `--ink` semi-transparent avec flou (`backdrop-filter: blur`), logo « Acton Vale · École de Piano », liens de navigation, bouton CTA doré « Nous écrire », menu hamburger en mobile
+2. **Cartes sombres** (fond `--ink`, texte `--ivory`, bordure `--line`, coins légèrement arrondis) — utilisées pour les cours, produits, articles de blog
+3. **Bloc « eyebrow »** au-dessus de chaque titre de section (petit texte Space Mono en majuscules, couleur `--brass-dark`)
+4. **Boutons** : `.btn-primary` (fond `--brass`, texte `--ink`) et `.btn-ghost` (contour clair, transparent) — même style sur toutes les pages
+5. **Section d'accent bourgogne** (fond `--burgundy`) pour mettre en valeur les offres spéciales (atelier, promotions)
+6. **Footer sombre** avec le nom de l'école, l'adresse « Acton Vale, Québec » et les liens utiles
+7. **Élément signature** : un clavier de piano jouable (touches blanches/noires en HTML/CSS, sons générés en JavaScript via Web Audio API) déjà présent sur l'accueil — le réutiliser en accent visuel sur au moins une autre page (ex. la page Atelier)
+
+Le code source complet de la page d'accueil actuelle (HTML/CSS/JS) est fourni séparément — reproduis fidèlement ses styles, espacements, animations (hover, transitions douces, focus visible au clavier, respect de `prefers-reduced-motion`) et sa structure de grille (colonnes de cartes, sections en pleine largeur alternant fond clair/fond sombre).
+
+### Pages à créer
+
+**1. Accueil (`/`)**
+Reprendre exactement la page fournie : hero avec clavier jouable, section des trois cours, section atelier spécial, section formules (studio/en ligne), section contact rapide.
+
+**2. Cours (`/cours`)**
+Page détaillée listant les trois offres :
+- Cours de Piano (piano digital de qualité sonore)
+- Cours de Saxophone
+- Cours de Lecture de Notes Rapides !
+
+Pour chaque cours : description longue, groupe d'âge, format (studio/en ligne), niveaux (débutant à avancé), durée typique des séances, et un bouton « S'inscrire » qui mène vers la page d'inscription (avec le cours pré-sélectionné si possible).
+
+**3. Atelier (`/atelier`)**
+Page dédiée à l'atelier spécial **« Lire la musique, Facile & Amusant ! »** : description complète, déroulement type, à qui s'adresse l'atelier, formats disponibles (studio ou en ligne), mention claire des places limitées, FAQ courte (3-4 questions), et bouton d'inscription menant au formulaire.
+
+**4. Formulaire d'inscription (`/inscription`)**
+Formulaire avec les champs suivants :
+- Nom complet
+- Âge (ou âge de l'élève si inscription pour un enfant)
+- Courriel et téléphone
+- Cours souhaité (menu déroulant : Piano / Saxophone / Lecture de notes rapide / Atelier spécial)
+- Format préféré (Studio à Acton Vale / En ligne)
+- Niveau actuel (Débutant / Intermédiaire / Avancé)
+- Disponibilités (jours/heures)
+- Message ou commentaires (optionnel)
+
+Validation des champs obligatoires, message de confirmation clair après envoi, envoi vers info@mypianopdf.com.
+
+**5. Blogue (`/blogue`)**
+- Page liste : grille de cartes d'articles (image ou glyphe, titre, extrait, date, catégorie) dans le style des cartes sombres
+- Page article individuelle (`/blogue/:slug`) : titre, date, contenu, bouton retour au blogue
+- Catégories suggérées : Conseils d'apprentissage, Actualités de l'école, Vie d'élève
+- Générer 4-5 articles d'exemple sur des sujets pertinents (ex. « Comment pratiquer efficacement 15 minutes par jour », « Piano vs saxophone : lequel choisir pour son enfant »), rédigés en français, sans reproduire de contenu protégé par droit d'auteur
+
+**6. Boutique — Livres et feuilles de musique (`/boutique`)**
+- Grille de produits (cartes sombres) avec image/glyphe, titre, prix (affiché en Space Mono, couleur brass), bouton « Ajouter au panier »
+- Catégories : Livres pédagogiques, Partitions piano, Partitions saxophone
+- Page produit individuelle avec description détaillée
+- Panier simple (icône dans le header avec compteur, page panier listant les articles, quantités, total) — le paiement peut être simulé (pas besoin d'intégration Stripe réelle, sauf si tu veux la prévoir en option) ; prévoir un message « Commande reçue, nous vous contacterons pour la suite » à la validation
+
+**7. Nous contacter (`/contact`)**
+- Formulaire simple : nom, courriel, sujet, message
+- Coordonnées affichées clairement : info@mypianopdf.com, Acton Vale, Québec
+- Reprendre le style de la section contact de l'accueil (fond `--ink`, grand titre Fraunces, lien courriel en italique doré)
+
+### Exigences transversales
+- Navigation cohérente dans le header sur toutes les pages (Cours, Atelier, Blogue, Boutique, Inscription, Nous contacter), avec l'élément actif mis en évidence
+- Site entièrement responsive (mobile, tablette, ordinateur), en respectant les points de rupture déjà utilisés (~860px)
+- Accessibilité : focus visible au clavier, attributs `aria-label` sur les éléments interactifs, contraste suffisant
+- Respect strict de `prefers-reduced-motion`
+- Tout le contenu textuel en français du Québec, ton chaleureux et professionnel, cohérent avec le ton déjà établi sur l'accueil
+- Réutiliser le contenu déjà écrit sur l'accueil (mêmes titres, mêmes formulations) sans le reformuler inutilement, pour garder une voix cohérente sur tout le site
+
+---
+
+*Astuce : joins le fichier HTML de la page d'accueil actuelle en pièce jointe ou colle son code juste après ce prompt dans Replit, pour que l'agent reproduise fidèlement les couleurs, polices et composants.*
